@@ -1,8 +1,6 @@
-name: Release
+name: [ruff] Release
 
 on:
-  pull_request:
-    branches: [main]
   create:
     tags:
       - v*
