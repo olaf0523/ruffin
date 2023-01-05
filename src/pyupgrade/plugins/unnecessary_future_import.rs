@@ -38,6 +38,9 @@ pub fn unnecessary_future_import(checker: &mut Checker, stmt: &Stmt, names: &[Lo
 
     let mut unused_imports: Vec<&Alias> = vec![];
     for alias in names {
+        if alias.node.asname.is_some() {
+            continue;
+        }
         if (target_version >= PythonVersion::Py33
             && PY33_PLUS_REMOVE_FUTURES.contains(&alias.node.name.as_str()))
             || (target_version >= PythonVersion::Py37
